@@ -1,28 +1,32 @@
-# Develop Generative AI Solutions in Azure
+# Desarrollar soluciones de IA generativa en Azure
 
-The exercises in this repo are designed to provide you with a hands-on learning experience in which you'll explore common tasks that developers perform when building generative AI solutions on Microsoft Azure.
+Repositorio original: https://github.com/MicrosoftLearning/mslearn-ai-studio
 
-> **Note**: To complete the exercises, you'll need an Azure subscription in which you have sufficient permissions and quota to provision the necessary Azure resources and generative AI models. If you don't already have one, you can sign up for an [Azure account](https://azure.microsoft.com/free). There's a free trial option for new users that includes credits for the first 30 days.
+Este repositorio forma parte de la certificación AI-103: https://github.com/josejesusguzman/acordeon-ai-103
 
-View the exercises in the [GitHub Pages site for this repo](https://go.microsoft.com/fwlink/?linkid=2310724).
+Los ejercicios en este repositorio están diseñados para ofrecerte una experiencia práctica en la que explorarás tareas comunes que realizan los desarrolladores al crear soluciones de IA generativa en Microsoft Azure.
+
+> **Nota**: Para completar los ejercicios, necesitarás una suscripción de Azure en la que tengas permisos y cuota suficientes para aprovisionar los recursos de Azure y los modelos de IA generativa necesarios. Si aún no tienes una, puedes registrarte para obtener una [cuenta de Azure](https://azure.microsoft.com/free). Hay una opción de prueba gratuita para nuevos usuarios que incluye créditos durante los primeros 30 días.
+
+Consulta los ejercicios en el [sitio de GitHub Pages de este repositorio](https://go.microsoft.com/fwlink/?linkid=2310724).
 
 
-> **Note**: While you can complete these exercises on their own, they're designed to complement modules on [Microsoft Learn](https://aka.ms/mslearn-generative-ai); in which you'll find a deeper dive into some of the underlying concepts on which these exercises are based.
+> **Nota**: Aunque puedes completar estos ejercicios por separado, están diseñados para complementar los módulos en [Microsoft Learn](https://aka.ms/mslearn-generative-ai); donde encontrarás un análisis más profundo de algunos de los conceptos subyacentes en los que se basan estas prácticas.
 
-## Lab Catalog
+## Catálogo de laboratorios
 
-A comprehensive catalog of all lab exercises is available in [lab_catalog.csv](lab_catalog.csv). This catalog provides:
-- **File name**: The markdown file for each lab exercise
-- **Description**: What the lab covers including tasks and objectives
-- **Technologies**: Key technologies and products used in the lab
-- **Last merge date**: When the lab was last updated via merge
-- **Last merge author**: Who authored the last merge
+Un catálogo completo de todos los ejercicios está disponible en [lab_catalog.csv](lab_catalog.csv). Este catálogo incluye:
+- **Nombre de archivo**: El archivo Markdown de cada ejercicio
+- **Descripción**: Lo que cubre el laboratorio, incluidas tareas y objetivos
+- **Tecnologías**: Tecnologías y productos clave usados en el laboratorio
+- **Fecha del último merge**: Cuándo se actualizó por última vez mediante merge
+- **Autor del último merge**: Quién realizó el último merge
 
-To regenerate the catalog after adding or modifying lab files, run:
+Para regenerar el catálogo después de agregar o modificar archivos de laboratorio, ejecuta:
 ```bash
 python3 generate_lab_catalog.py
 ```
 
-## Reporting issues
+## Reportar problemas
 
-If you encounter any problems in the exercises, please report them as **issues** in this repo.
+Si encuentras algún problema en los ejercicios, por favor repórtalo como **issues** en este repositorio.

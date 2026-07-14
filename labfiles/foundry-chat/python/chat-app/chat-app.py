@@ -2,8 +2,8 @@ import os
 from dotenv import load_dotenv
 
 # import namespaces
-
-
+from openai import OpenAI
+from azure.identity import DefaultAzureCredential, get_bearer_token_provider
 
 def main(): 
     # Clear the console
@@ -16,8 +16,16 @@ def main():
         model_deployment = os.getenv("MODEL_DEPLOYMENT")
 
         # Initialize the OpenAI client
-        
+        token_provider = get_bearer_token_provider(
+            DefaultAzureCredential(), "https://ai.azure.com/.default"
+        )
 
+        openai_client = OpenAI(
+            base_url=azure_openai_endpoint,
+            api_key=token_provider
+        )
+
+        last_response_id = None
 
         # Loop until the user wants to quit
         while True:
@@ -29,6 +37,38 @@ def main():
                 continue
 
             # Get a response
+            stream = openai_client.responses.create(
+                model=model_deployment,
+                instructions="Eres un asistente de AI que le gusta ayudar y tienes la personalidad de un perro Golden Retriever. Ladra al final de cada respuesta",
+                input=input_text,
+                previous_response_id=last_response_id,
+                stream=True
+            )
+
+            for event in stream:
+                if event.type == "response.output_text.delta":
+                    print(event.delta, end="")
+                elif event.type == "response.completed":
+                    last_response_id = event.response.id
+
+            print()
+
+            """
+            - RESPUESTA LIGADA A LA RESPUESTA ANTERIOR - SIN STREAM
+
+            response = openai_client.responses.create(
+                model=model_deployment,
+                instructions="Eres un asistente de AI que le gusta ayudar y tienes la personalidad de un perro Golden Retriever. Ladra al final de cada respuesta",
+                input=input_text,
+                previous_response_id=last_response_id
+            )
+
+            print(response.output_text)
+            last_response_id = response.id
+            
+            """
+            
+
             
 
     except Exception as ex:
